@@ -49,7 +49,7 @@ const app: Express = express();
 const httpServer = createServer(app);
 const io = new SocketIOServer(httpServer, {
     cors: {
-        origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+        origin: [process.env.FRONTEND_URL || 'http://localhost:5173', 'https://chimerical-lollipop-c0c623.netlify.app'],
         methods: ['GET', 'POST'],
         credentials: true,
     },
@@ -101,7 +101,7 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 // CORS middleware
 app.use(
     cors({
-        origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+        origin: [process.env.FRONTEND_URL || 'http://localhost:5173', 'https://chimerical-lollipop-c0c623.netlify.app'],
         credentials: true,
     })
 );
