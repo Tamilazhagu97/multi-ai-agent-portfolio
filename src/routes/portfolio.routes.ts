@@ -1,22 +1,22 @@
 import { Router, type NextFunction, type Request, type Response } from 'express';
 import { v4 as uuidv4 } from 'uuid';
-import type { PortfolioState, UserInput } from '../../dist/types/agent.types.js';
+import type { PortfolioState, UserInput } from '../types/agent.types.js';
 import { PlannerAgent } from '../agents/planner.agent.js';
 import { CoderAgent } from '../agents/coder.agent.js';
 import { TesterAgent } from '../agents/tester.agent.js';
 import { ReviewerAgent } from '../agents/reviewer.agent.js';
 import { DeployerAgent } from '../agents/deployer.agent.js';
-import { AgentOrchestratorService } from '../../dist/services/agent-orchestrator.service.js';
+import { AgentOrchestratorService } from '../services/agent-orchestrator.service.js';
 
 const router = Router();
 const portfolioStates = new Map<string, PortfolioState>();
 
-// Helper function to validate sessionId - FIX TYPE ISSUE
+// Helper function to validate sessionId
 const validateSessionId = (sessionId: string | undefined): sessionId is string => {
     return typeof sessionId === 'string' && sessionId.length > 0;
 };
 
-// Helper function to get portfolio state with validation - FIX TYPE ISSUE
+// Helper function to get portfolio state with validation
 const getPortfolioState = (sessionId: string | undefined, res: Response): PortfolioState | null => {
     if (!validateSessionId(sessionId)) {
         res.status(400).json({ error: 'Invalid or missing sessionId' });
@@ -65,10 +65,7 @@ router.post('/generate', async (req: Request, res: Response, next: NextFunction)
     }
 });
 
-// ============================================================================
-// AUTO-GENERATE (Full Pipeline) - NEW ENDPOINT
-// ============================================================================
-
+// AUTO-GENERATE (Full Pipeline)
 router.post('/auto-generate/:sessionId', async (req: Request, res: Response, next: NextFunction) => {
     try {
         const { sessionId } = req.params;
@@ -87,16 +84,16 @@ router.post('/auto-generate/:sessionId', async (req: Request, res: Response, nex
         const updatedState = await AgentOrchestratorService.runFullPipeline(
             portfolioState,
             {
-                onAgentStart: (agentName) => {
+                onAgentStart: (agentName: string) => {
                     console.log(`  → ${agentName} Agent started`);
                 },
-                onAgentComplete: (agentName, success) => {
+                onAgentComplete: (agentName: string, success: boolean) => {
                     console.log(`  → ${agentName} Agent ${success ? '✅ completed' : '❌ failed'}`);
                 },
-                onPipelineComplete: (state) => {
+                onPipelineComplete: (state: PortfolioState) => {
                     console.log(`✅ Pipeline completed for session: ${sessionId}`);
                 },
-                onError: (error) => {
+                onError: (error: Error) => {
                     console.error(`❌ Pipeline error:`, error.message);
                 },
             }

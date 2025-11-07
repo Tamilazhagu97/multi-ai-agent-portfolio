@@ -29,7 +29,7 @@ import { ReviewerAgent } from './agents/reviewer.agent.js';
 import { DeployerAgent } from './agents/deployer.agent.js';
 
 // Import types
-import type { AgentOutput, PortfolioState, UserInput } from '../dist/types/agent.types.js';
+import type { AgentOutput, PortfolioState, UserInput } from './types/agent.types.js';
 import portfolioRoutes from "./routes/portfolio.routes.js";
 
 // ============================================================================

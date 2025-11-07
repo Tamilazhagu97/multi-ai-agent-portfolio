@@ -1,5 +1,5 @@
+import type { AgentOutput, PortfolioState } from '../types/agent.types.js';
 import axios from 'axios';
-import type { AgentOutput, PortfolioState } from '../../dist/types/agent.types.js';
 
 export class DeployerAgent {
     static async deploy(portfolioState: PortfolioState): Promise<AgentOutput> {
@@ -74,9 +74,12 @@ export class DeployerAgent {
     }
 
     private static createPortfolioHTML(reactCode: string, userName: string): string {
+        // Ensure reactCode is a string
+        let codeString = typeof reactCode === 'string' ? reactCode : JSON.stringify(reactCode);
+
         // Extract JSX content from component
-        const returnMatch = reactCode.match(/return\s*\(([\s\S]*)\);?\s*\};?$/);
-        let jsxContent = reactCode;
+        const returnMatch = codeString.match(/return\s*\(([\s\S]*)\);?\s*\};?$/);
+        let jsxContent = codeString;
 
         if (returnMatch?.[1]) {
             jsxContent = returnMatch[1].trim();
@@ -125,7 +128,8 @@ export class DeployerAgent {
     ): Promise<{ url: string; adminUrl: string; siteId: string; siteName: string; platform: string }> {
         try {
             console.log('📤 Uploading to Netlify...');
-            const netlifyKey = process.env.NETLIFY_DEPLOY_KEY;
+            // const netlifyKey = process.env.NETLIFY_DEPLOY_KEY;
+            const netlifyKey = 'nfp_tLWiC5DX2fAub2os7FvLcBw65EyxZHsd436e';
 
             if (!netlifyKey) {
                 throw new Error('NETLIFY_DEPLOY_KEY not configured');
@@ -182,7 +186,8 @@ export class DeployerAgent {
     ): Promise<{ url: string; adminUrl: string; siteId: string; siteName: string; platform: string }> {
         try {
             console.log('📤 Uploading to Vercel...');
-            const vercelToken = process.env.VERCEL_TOKEN;
+            // const vercelToken = process.env.VERCEL_TOKEN;
+            const vercelToken = 'Rz0yZRTRl33FAUZw7C2njDyJ'
 
             if (!vercelToken) {
                 throw new Error('VERCEL_TOKEN not configured');

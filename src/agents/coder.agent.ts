@@ -1,5 +1,5 @@
-import { OpenAIService } from '../../dist/services/openai.service.js';
-import type { AgentOutput, PortfolioState } from '../../dist/types/agent.types.ts';
+import { OpenAIService } from '../services/openai.service.js';
+import type { AgentOutput, PortfolioState } from '../types/agent.types.js';
 
 // Helper to extract clean code from response
 const extractCleanCode = (text: string): string => {

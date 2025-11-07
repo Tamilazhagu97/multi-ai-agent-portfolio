@@ -1,4 +1,4 @@
-import type { AgentOutput, PortfolioState } from '../../dist/types/agent.types.ts';
+import type { AgentOutput, PortfolioState } from '../types/agent.types.js';
 
 export class TesterAgent {
     static async testCode(portfolioState: PortfolioState): Promise<AgentOutput> {

@@ -1,5 +1,5 @@
-import { OpenAIService } from '../../dist/services/openai.service.js';
-import type { UserInput, AgentOutput } from '../../dist/types/agent.types.ts';
+import { OpenAIService } from '../services/openai.service.js';
+import type { UserInput, AgentOutput } from '../types/agent.types.js';
 
 // Helper to safely parse JSON responses
 const safeJsonParse = (text: string): Record<string, unknown> => {

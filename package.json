@@ -3,7 +3,7 @@
     "type": "module",
     "scripts": {
         "dev": "nodemon --exec ts-node src/server.ts",
-        "start": "node dist/server.js",
+        "start": "NODE_ENV=production node dist/server.js",
         "build": "tsc",
         "watch": "tsc --watch"
     },
